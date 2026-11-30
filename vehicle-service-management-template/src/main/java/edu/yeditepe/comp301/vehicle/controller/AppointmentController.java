@@ -18,16 +18,17 @@ public class AppointmentController {
     public AppointmentController(AppointmentService s) {
         this.s = s;
     }
+
     // TODO: POST /appointments and GET /appointments/{id}.
 
     @PostMapping("/appointments")
     public AppointmentItem create(@Valid @RequestBody AppointmentRequest r){
-        return
+        return s.createAppointment(r);
     }
 
     @GetMapping("/appointments/{id}")
-    public AppointmentItem byID(){
-
+    public AppointmentItem byID(@PathVariable Long id){
+        return s.getAppointmentById(id);
     }
 
     @GetMapping("/customers/{id}/appointments")

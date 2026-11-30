@@ -1,5 +1,6 @@
 package edu.yeditepe.comp301.vehicle.repository;
 
+import edu.yeditepe.comp301.vehicle.entity.AppointmentItem;
 import edu.yeditepe.comp301.vehicle.entity.ServiceAppointment;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
@@ -20,4 +21,6 @@ public interface ServiceAppointmentRepository extends JpaRepository<ServiceAppoi
 
     @Query("select a from ServiceAppointment a where a.status=:status and a.appointmentDate>:afterDate")
     List<ServiceAppointment> findByStatusAndDateAfter(@Param("status") String s, @Param("afterDate") LocalDate d);
+
+    AppointmentItem findByAppointmentId(Long id);
 }

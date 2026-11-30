@@ -4,7 +4,6 @@ import edu.yeditepe.comp301.vehicle.client.PartsInventoryClient;
 import edu.yeditepe.comp301.vehicle.dto.AppointmentRequest;
 import edu.yeditepe.comp301.vehicle.entity.*;
 import edu.yeditepe.comp301.vehicle.repository.*;
-import org.hibernate.cache.spi.support.AbstractReadWriteAccess;
 import org.springframework.stereotype.Service;
 
 import java.math.*;
@@ -24,8 +23,12 @@ public class AppointmentService {
         inventory = i;
     } // TODO: create/retrieve appointment, validate customer/vehicle ownership, check every part remotely, calculate server-side totals and persist only if all stock checks pass.
 
-    public AppointmentItem createAppointment(AppointmentRequest r, AppointmentRequest.ItemRequest i){
-        return appointments.save(new ServiceAppointment(r.customerId(),r.vehicleId(),r.appointmentDate(),r.items(i.description(),i.partId(),i.quantity())));
+    public AppointmentItem createAppointment(AppointmentRequest r){
+        return appointments.save(new ServiceAppointment(r.customerId(),r.vehicleId(),r.appointmentDate(),r.items(r.ItemRequest.description(),r.ItemRequest.partId(),r.ItemRequest.quantity())));
+    }
+
+    public AppointmentItem getAppointmentById(Long id) {
+        return appointments.findByAppointmentId(id);
     }
 
     public List<ServiceAppointment> byCustomer(Long id){
@@ -39,4 +42,6 @@ public class AppointmentService {
     public BigDecimal totalForCustomer(Long id){
         return appointments.totalByCustomer(id);
     }
+
+
 }
